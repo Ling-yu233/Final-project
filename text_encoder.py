@@ -28,7 +28,7 @@ class TextEncoder:
 
         # Step 2: Run all 12 Transformer layers, hiding future tokens. [TODO-07]
         # This actual OpenCLIP tower uses causal attention without a padding mask.
-        for block in self.blocks: x = block(x)
+        for block in self.blocks: x = block(x,causal=True)
 
         # Step 3: Apply feature normalization to all output tokens; [B,77,512]. (provided)
         x = self.post_norm(x)
